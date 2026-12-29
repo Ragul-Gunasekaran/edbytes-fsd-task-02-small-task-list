@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Small Task List</title>
+  <meta name="description" content="A clean, responsive task list app that saves tasks in your browser using localStorage.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230f2942' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='3' width='16' height='18' rx='2.5' fill='%23ffffff'/%3E%3Cpath d='M8.5 9l2 2 4-4'/%3E%3Cline x1='8.5' y1='15' x2='15.5' y2='15'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="page">
+    <main class="task-app" aria-labelledby="app-title">
+      <header class="app-header">
+        <div class="header-top">
+          <div>
+            <p class="eyebrow">EdBytes FSD-02</p>
+            <h1 id="app-title">Small Task List</h1>
+          </div>
+          <span id="task-count" class="task-count" aria-live="polite">0 tasks</span>
+        </div>
+        <p class="subtitle">Add your daily tasks, remove finished items, and keep everything saved across refreshes.</p>
+      </header>
+
+      <section class="composer" aria-label="Add a new task">
+        <form id="form" class="task-form" novalidate>
+          <div class="field-group">
+            <label for="text" class="field-label">Task description</label>
+            <div class="input-row">
+              <input
+                id="text"
+                name="task"
+                type="text"
+                maxlength="200"
+                autocomplete="off"
+                placeholder="e.g., Review pull request notes"
+                aria-describedby="message"
+              >
+              <button type="submit" id="add-button" class="btn-primary">Add task</button>
+            </div>
+          </div>
+          <p id="message" class="status-message" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="tasks-section" aria-label="Saved tasks">
+        <div class="section-header">
+          <h2 class="section-title">Your tasks</h2>
+          <span class="storage-note">Saved locally in this browser</span>
+        </div>
+
+        <ul id="list" class="task-list"></ul>
+
+        <div id="empty-state" class="empty-state" hidden>
+          <svg class="empty-icon" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="3" width="16" height="18" rx="2.5"></rect>
+            <line x1="8" y1="8.5" x2="16" y2="8.5"></line>
+            <line x1="8" y1="12.5" x2="16" y2="12.5"></line>
+            <line x1="8" y1="16.5" x2="12.5" y2="16.5"></line>
+          </svg>
+          <p class="empty-title">No tasks yet</p>
+          <p class="empty-copy">Enter a task description above and click Add task to get started.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>Tasks are stored in your browser's local storage and remain after refreshing the page.</p>
+    </footer>
+  </div>
+</body>
+</html>
